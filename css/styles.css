@@ -1,0 +1,287 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat-Regular.ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat Bold';
+    src: url('../fonts/Montserrat-Bold.ttf');
+    font-weight: 400;
+    font-style: bold;
+    font-display: swap;
+}
+
+:root {
+    --primary: #0055a5;
+    --light: rgba(255, 255, 255, 0.8);
+    --text: #333;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: rgba(0, 0, 0, 0.2);
+    --btn-bg: #FF7F00;
+    --btn-color: #fff;
+    --transition: 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat';
+    color: var(--text);
+    line-height: 1.5;
+}
+
+section {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+}
+
+.site-header .desk {
+    width: 100%;
+}
+
+.site-header .logo {
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.site-header .nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.banner {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+
+.banner-swiper {
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+
+.banner-swiper .swiper-button-prev,
+.banner-swiper .swiper-button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+.banner-swiper .swiper-button-prev {
+    background-image: url("icons/arrow-left.svg");
+}
+
+.banner-swiper .swiper-button-next {
+    background-image: url("icons/arrow-right.svg");
+}
+
+.banner-swiper .swiper-wrapper,
+.banner-swiper .swiper-slide {
+    width: 100%;
+}
+
+.banner-swiper .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.premios-destacados h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px var(--card-shadow);
+    transition: box-shadow var(--transition);
+}
+
+.card img {
+    width: 300px;
+    display: block;
+    transition: transform var(--transition);
+    margin: 0 auto;
+    object-fit: cover;
+    height: 300px;
+    border-radius: 20px;
+}
+
+.card .info {
+    padding: 1rem;
+    background: #fff;
+    text-align: center;
+}
+
+.card .info h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.card .info p {
+    font-size: 0.9rem;
+    font-family: 'Montserrat Bold' !important;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.btn-canjear {
+    padding: 0.6rem 1.2rem;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'Montserrat';
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px var(--card-hover-shadow);
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+.site-footer {
+    background: #ff0000;
+    padding: 20px 0;
+    text-align: center;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.site-footer .socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.socials div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.socials p {
+    color: #fff;
+    font-size: 10px;
+}
+
+.site-footer .socials a img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.atention {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.atention p {
+    text-align: left;
+    color: #fff;
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 15px 0;
+        flex-direction: column;
+    }
+
+    .site-footer .socials a img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .atention {
+        margin: 20px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner-swiper {
+        height: 200px;
+    }
+
+    .site-header .nav a {
+        margin-left: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .desk {
+        display: none;
+    }
+
+    .mov {
+        display: block !important;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer .socials {
+        gap: 10px;
+    }
+
+    .site-footer .socials a img {
+        width: 25px;
+        height: 25px;
+    }
+}
